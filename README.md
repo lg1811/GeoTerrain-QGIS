@@ -1,105 +1,108 @@
-# GeoTerrain
+<p align="center">
+  <img src="geoterrain_qgis/icon.png" width="100" alt="Ícone GeoTerrain: curvas de nível">
+</p>
 
-**Terrain analysis • QGIS 3.44** | Versão 0.5.0 experimental
+<h1 align="center">GeoTerrain</h1>
 
-GeoTerrain é um complemento independente para facilitar a análise e a visualização
-de modelos digitais de elevação no QGIS. Desenvolvido com Python, PyQGIS e os
-algoritmos de processamento do QGIS/GDAL.
+<p align="center"><strong>Análise e visualização do terreno no QGIS</strong><br>
+Terrain analysis &amp; elevation modelling</p>
 
-## Português
+<p align="center">
+  <a href="https://github.com/lg1811/GeoTerrain-QGIS/releases"><b>Versão 0.5.0 — experimental</b></a>
+  &nbsp;·&nbsp; QGIS 3.44.x
+  &nbsp;·&nbsp; <a href="LICENSE">GPL-2.0-or-later</a>
+</p>
 
-### Funcionalidades
+<p align="center">
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#instalação">Instalação</a> ·
+  <a href="#como-usar">Como usar</a> ·
+  <a href="#testes-e-limitações">Testes e limitações</a> ·
+  <a href="#english">English</a>
+</p>
+
+---
+
+## Sobre
+
+GeoTerrain reúne ferramentas para explorar modelos digitais de elevação (MDE) no QGIS. Em uma interface em português, é possível calcular indicadores altimétricos, criar mapas temáticos e extrair perfis topográficos. Foi desenvolvido com Python, PyQGIS e os algoritmos de processamento do QGIS/GDAL.
+
+## Funcionalidades
 
 | Ferramenta | Resultado |
 | --- | --- |
-| Estatísticas altimétricas | Mínimo, máximo, média, amplitude, desvio padrão e histograma |
-| Hipsometria | Camada visual com rampa de altitudes e exportação de estilo QML |
-| Declividade | Rasters percentuais e em graus, com simbologia automática |
-| Classes de declividade | Seis intervalos demonstrativos de declividade (%) |
-| Relevo sombreado | GeoTIFF com iluminação simulada |
-| Orientação de vertentes | Azimute com simbologia circular por direção |
-| Curvas de nível | GeoPackage de linhas com intervalo ajustável |
-| Perfil topográfico | Gráfico, indicadores e amostras exportáveis em CSV |
+| **Estatísticas altimétricas** | Altitudes mínima, máxima e média, amplitude, desvio padrão e histograma |
+| **Hipsometria** | Rampa de altitudes aplicada a uma cópia visual do MDE; exportação QML |
+| **Declividade** | Rasters em porcentagem e graus, com simbologia automática |
+| **Classes de declividade** | Seis intervalos demonstrativos de inclinação |
+| **Relevo sombreado** | GeoTIFF com iluminação simulada |
+| **Orientação de vertentes** | Azimute com simbologia circular por direção |
+| **Curvas de nível** | Linhas em GeoPackage, com equidistância ajustável |
+| **Perfil topográfico** | Gráfico, indicadores e amostras exportáveis em CSV |
 
-### Requisitos
+## Instalação
 
-- QGIS 3.44.x. Testes iniciais no QGIS 3.44.11 em Windows.
-- Provedor GDAL do Processamento ativo.
-- Raster de elevação em metros. Para declividade, classes, sombreamento, aspecto
-  e perfil, utilize um SRC projetado com unidades horizontais em metros.
-- Para gerar perfis, uma feição de linha simples e com SRC válido.
+**Requisitos:** QGIS 3.44.x com o provedor GDAL do Processamento habilitado. Os testes iniciais ocorreram em Windows, no QGIS 3.44.11.
 
-### Instalação e uso
+1. Acesse [Releases](https://github.com/lg1811/GeoTerrain-QGIS/releases) e baixe o arquivo `GeoTerrain_0.5.0.zip`.
+2. No QGIS, abra **Complementos → Gerenciar e instalar complementos → Instalar a partir do ZIP**.
+3. Selecione o arquivo baixado e instale.
+4. Abra o GeoTerrain pelo ícone na barra de ferramentas ou pelo menu Complementos.
 
-1. Baixe o ZIP da versão correspondente quando houver uma distribuição autorizada.
-2. No QGIS, abra Complementos > Gerenciar e instalar complementos > Instalar a partir do ZIP.
-3. Carregue o MDE, abra GeoTerrain e escolha a banda de elevação.
-4. Confirme a unidade vertical. Use as abas Estatísticas, Mapas temáticos e Perfil topográfico.
-5. Escolha nomes de saída novos e salve o projeto QGIS para manter a simbologia.
+> A v0.5.0 é uma pré-release experimental, destinada a testes e validação.
 
-A opção **Todos os pixels** solicita leitura integral de acordo com o provedor.
-A amostragem é o padrão e pode produzir estatísticas aproximadas.
-Os CSV utilizam UTF-8, ponto e vírgula como delimitador e vírgula decimal.
-A simbologia não altera valores numéricos dos rasters. Para reutilizá-la em outro
-projeto, salve o estilo QML no QGIS.
+## Como usar
 
-### Limitações
+1. Carregue um MDE válido com valores de elevação em metros no QGIS.
+2. No GeoTerrain, escolha o modelo e a banda correspondente, e confirme as unidades verticais.
+3. Na aba **Estatísticas**, calcule o resumo e o histograma. A opção **Todos os pixels** solicita leitura integral conforme o provedor; a amostragem é o padrão.
+4. Na aba **Mapas temáticos**, selecione o produto cartográfico e o local de saída quando solicitado.
+5. Na aba **Perfil topográfico**, escolha uma camada de linha simples com SRC válido. Se ela possuir várias feições, selecione exatamente uma antes de abrir o plugin.
 
-Versão experimental: não constitui ferramenta de avaliação de risco geológico,
-hidrológico ou de engenharia. O MDE pode conter erros, resolução insuficiente
-e efeitos de vegetação ou edifícios se for um modelo de superfície. Os intervalos
-de declividade são demonstrativos; não representam uma classificação normativa.
-Perfis usam distâncias planas e amostragem ao longo de uma linha. NoData gera
-lacunas nos perfis. Processamentos podem demorar em grandes áreas. Verifique
-o sistema de referência, unidades, qualidade do modelo e resultados.
+Para declividade, classes, relevo sombreado, orientação e perfil, utilize um SRC projetado com unidades horizontais em metros.
 
-### Testes iniciais
+A exportação CSV usa UTF-8, ponto e vírgula e vírgula decimal. A simbologia não altera os valores numéricos dos rasters. Salve o projeto QGIS ou um estilo QML para reutilizar sua configuração visual. Use nomes de saída novos para preservar resultados anteriores.
 
-- Raster sintético de 100 × 100 células: mínimo 100 m, máximo 248,50 m,
-  média 174,25 m e declividade aproximadamente 11,18% (6,38°).
-- Modelo público Copernicus GLO-30, recortado ao limite municipal de João Pessoa
-  (IBGE) e reprojetado para SIRGAS 2000 / UTM 25S. Testados histogramas,
-  mapas e perfil de 201 amostras válidas. Dados de teste não são distribuídos.
-- A versão 0.5.0 reorganiza os metadados e o pacote; valide-a no QGIS antes
-  de distribuir.
+## Testes e limitações
 
-Fontes de dados para reproduzir o exemplo:
-- Copernicus DEM: https://registry.opendata.aws/copernicus-dem/
-- Limite municipal (IBGE): https://servicodados.ibge.gov.br/api/docs/malhas
+### Validação inicial
 
-Respeite as condições de uso e atribuição de cada fonte de dados.
+Durante o desenvolvimento, foram utilizados dois conjuntos de teste:
+
+| Modelo | Verificação |
+| --- | --- |
+| Raster sintético (100 × 100 células) | Altitudes de 100 a 248,50 m; média de 174,25 m; declividade de aproximadamente 11,18% (6,38°) |
+| Copernicus GLO-30 — João Pessoa, PB | Histograma, produtos cartográficos e perfil com 201 amostras válidas; MDE recortado ao limite municipal e reprojetado para SIRGAS 2000 / UTM 25S (EPSG:31985) |
+
+O pacote 0.5.0 foi verificado e instalado no QGIS 3.44.11. Não se trata de uma certificação de precisão ou compatibilidade universal.
+
+**Fontes dos dados usados nos testes:** [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) e [malhas municipais do IBGE](https://servicodados.ibge.gov.br/api/docs/malhas). Os arquivos de dados de teste não acompanham o plugin. Respeite suas condições de uso e atribuição.
+
+### Limitações importantes
+
+- O GeoTerrain não constitui ferramenta de avaliação de risco geológico, hidrológico ou de engenharia.
+- Modelos digitais de superfície podem refletir vegetação e edificações, além de erros e limitações de resolução.
+- As classes de inclinação são demonstrativas, não uma classificação normativa.
+- Os perfis utilizam distâncias planas e amostragem ao longo de uma linha. NoData produz lacunas.
+- Os processamentos podem demorar com rasters extensos. Valide parâmetros, qualidade do MDE, SRC e resultados.
 
 ## English
 
-GeoTerrain is an experimental QGIS terrain-analysis plugin for elevation
-statistics, histograms, hypsometry, slope, slope classes, hillshade, aspect,
-contours, topographic profiles, and CSV/QML export.
+GeoTerrain is an experimental QGIS plugin for terrain analysis. It provides elevation statistics, histograms, hypsometric mapping, slope analysis, slope classification, hillshade, aspect, contours, topographic profiles, and CSV/QML export.
 
-**Requirements:** QGIS 3.44.x, enabled GDAL Processing provider, a valid
-elevation raster with elevations in meters. Use a suitable metric projected CRS
-for slope, aspect, hillshade and profile tools. For a profile, select a simple
-line feature.
+**Requirements:** QGIS 3.44.x with the GDAL Processing provider enabled; an elevation raster in meters. Use a suitable metric projected CRS for slope, aspect, hillshade and profile tools. Profiles require a simple line feature.
 
-Install the plugin ZIP using the QGIS Plugin Manager once an authorized
-distribution is available. The current interface is in Brazilian Portuguese.
-Outputs do not alter the source DEM. CSV files use semicolons and comma decimals.
-The sample count and statistics may be approximate depending on provider and
-settings. Slope intervals are illustrative, not hazard or engineering classes.
-Validate results and use appropriate data and projections.
+Download the plugin ZIP from [Releases](https://github.com/lg1811/GeoTerrain-QGIS/releases) and install through the QGIS Plugin Manager. The interface is currently in Brazilian Portuguese. Outputs do not alter the source DEM. CSVs use semicolons and decimal commas. Statistics may be approximate depending on settings and provider. Slope intervals are illustrative, not hazard or engineering classes. Validate all analytical results before use.
 
-## Maintenance
+## Suporte e contribuição
 
-Maintainer: Leticia Gomes de Andrade Lucena.
+Encontrou um erro ou tem uma sugestão? Abra uma [issue](https://github.com/lg1811/GeoTerrain-QGIS/issues) com a versão do QGIS, o sistema operacional, os passos para reproduzir e a mensagem de erro, se houver. Não inclua dados privados ou credenciais.
 
-Source and issue tracker (intended repository for this independent project):
-- https://github.com/lg1811/GeoTerrain-QGIS
-- https://github.com/lg1811/GeoTerrain-QGIS/issues
+## Licença
 
-No project data, credentials, local user paths, or compiled Python files are
-included in the distribution.
+GPL-2.0-or-later — consulte [LICENSE](LICENSE). O software é disponibilizado sem garantia.
 
-## License
+---
 
-GPL-2.0-or-later. See `LICENSE`. The program is provided without warranty.
-This draft package is prepared privately. Public distribution is subject to
-confirmation of the relevant ownership and authorization rights and final checks.
+<p align="center"><strong>Leticia Gomes de Andrade Lucena</strong><br>
+Desenvolvimento e manutenção · GeoTerrain</p>
