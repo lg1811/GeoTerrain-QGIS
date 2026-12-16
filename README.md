@@ -14,6 +14,7 @@ Terrain analysis &amp; elevation modelling</p>
 </p>
 
 <p align="center">
+  <a href="#galeria-de-imagens">Galeria</a> ·
   <a href="#funcionalidades">Funcionalidades</a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#como-usar">Como usar</a> ·
@@ -26,6 +27,72 @@ Terrain analysis &amp; elevation modelling</p>
 ## Sobre
 
 GeoTerrain reúne ferramentas para explorar modelos digitais de elevação (MDE) no QGIS. Em uma interface em português, é possível calcular indicadores altimétricos, criar mapas temáticos e extrair perfis topográficos. Foi desenvolvido com Python, PyQGIS e os algoritmos de processamento do QGIS/GDAL.
+
+## Galeria de imagens
+
+Capturas da interface real do GeoTerrain **v0.5.0**, usando o MDE de João Pessoa (PB).
+
+### Estatísticas altimétricas
+
+<p align="center">
+  <a href="docs/screenshots/estatisticas.webp"><img src="docs/screenshots/estatisticas.webp" width="900" alt="GeoTerrain: estatísticas e histograma de elevações de João Pessoa"></a>
+</p>
+
+### Ferramentas e perfil topográfico
+
+<table>
+  <tr>
+    <th width="50%">Mapas temáticos</th>
+    <th width="50%">Perfil topográfico</th>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/mapas-tematicos.webp"><img src="docs/screenshots/mapas-tematicos.webp" width="450" alt="Painel de produtos cartográficos"></a></td>
+    <td><a href="docs/screenshots/perfil-topografico.webp"><img src="docs/screenshots/perfil-topografico.webp" width="450" alt="Perfil topográfico com 201 amostras em João Pessoa"></a></td>
+  </tr>
+  <tr>
+    <td>Hipsometria, declividade, relevo sombreado, orientação e curvas de nível.</td>
+    <td>Perfil de demonstração com 19,008 km de comprimento plano e 201 amostras válidas.</td>
+  </tr>
+</table>
+
+*Clique nas capturas para visualizar em tamanho original.*
+
+## Exemplo cartográfico — João Pessoa, PB
+
+Produtos de demonstração gerados durante os testes de desenvolvimento, com dados públicos do Copernicus GLO-30 e limite municipal do IBGE. Sistema de referência: SIRGAS 2000 / UTM 25S (EPSG:31985).
+
+<table>
+  <tr>
+    <th width="50%">Hipsometria</th>
+    <th width="50%">Classes de declividade</th>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/hipsometria.webp"><img src="docs/screenshots/hipsometria.webp" width="400" alt="Mapa hipsométrico de João Pessoa em rampa verde a ocre"></a></td>
+    <td><a href="docs/screenshots/classes-declividade.png"><img src="docs/screenshots/classes-declividade.png" width="400" alt="Mapa de classes de declividade de João Pessoa"></a></td>
+  </tr>
+  <tr>
+    <td>Altitudes representadas por rampa contínua: valores baixos em verde, altos em ocre e marrom.</td>
+    <td>Intervalos ilustrativos (%): 0–&lt;3, 3–&lt;8, 8–&lt;20, 20–&lt;45, 45–&lt;75 e ≥75. Não são classes de risco.</td>
+  </tr>
+  <tr>
+    <th>Orientação de vertentes</th>
+    <th>Relevo sombreado</th>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/orientacao-vertentes.webp"><img src="docs/screenshots/orientacao-vertentes.webp" width="400" alt="Mapa de orientação de vertentes de João Pessoa por direções de bússola"></a></td>
+    <td><a href="docs/screenshots/relevo-sombreado.webp"><img src="docs/screenshots/relevo-sombreado.webp" width="400" alt="Mapa de relevo sombreado de João Pessoa em escala de cinza"></a></td>
+  </tr>
+  <tr>
+    <td>Azimutes de 0–360°, coloridos por direção cardinal e intercardinal.</td>
+    <td>Iluminação simulada, azimute 315° e elevação solar 45°.</td>
+  </tr>
+</table>
+
+*Imagens ilustrativas para documentação do software; não são mapas cartográficos finais para uso técnico. Consulte dados, legenda completa, escala e critérios analíticos no QGIS antes de interpretar os resultados.*
+
+**Créditos das imagens e dados de demonstração:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+As organizações responsáveis pelo programa Copernicus por lei ou delegação não assumem responsabilidade pelo uso do Copernicus WorldDEM-30. Consulte as [condições de uso e atribuição](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM). Limite municipal: [IBGE](https://servicodados.ibge.gov.br/api/docs/malhas).
 
 ## Funcionalidades
 
@@ -100,7 +167,7 @@ Encontrou um erro ou tem uma sugestão? Abra uma [issue](https://github.com/lg18
 
 ## Licença
 
-GPL-2.0-or-later — consulte [LICENSE](LICENSE). O software é disponibilizado sem garantia.
+O código do plugin está licenciado em GPL-2.0-or-later — consulte [LICENSE](LICENSE). As fontes de dados de terceiros mantêm suas próprias condições de uso e atribuição. O software é disponibilizado sem garantia.
 
 ---
 
